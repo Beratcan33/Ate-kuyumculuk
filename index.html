@@ -1,0 +1,63 @@
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme Bilgileri</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; margin: 15px; }
+        .logo { font-size: 22px; font-weight: bold; color: #b89742; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .box { background: #fafafa; border: 1px solid #eee; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: left; position: relative; }
+        .label { font-size: 11px; color: #888; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
+        .value { font-size: 14px; color: #333; font-weight: 600; word-break: break-all; padding-right: 75px; }
+        .copy-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: #b89742; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: bold; transition: 0.2s; }
+        .copy-btn:active { transform: translateY(-50%) scale(0.95); background: #967a33; }
+        .toast { display: none; position: fixed; bottom: 20px; background: #333; color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; z-index: 1000; }
+        .warning-text { font-size: 11px; color: #d9534f; margin-top: -10px; margin-bottom: 15px; text-align: left; padding-left: 5px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- İŞLETME LOGO / ADI -->
+    <div class="logo">✨ ATEŞ KUYUMCULUK ✨</div>
+
+    <!-- ALICI ADI ALANI -->
+    <div class="box">
+        <div class="label">Alıcı / Unvan</div>
+        <div class="value" id="name">Ateş Sarrafiye ve Kuyumculuk Ltd. Şti.</div>
+        <button class="copy-btn" onclick="copyText('name')">Kopyala</button>
+    </div>
+
+    <!-- IBAN ALANI -->
+    <div class="box">
+        <div class="label">IBAN Numarası</div>
+        <div class="value" id="iban">TR560006200000001234567890</div>
+        <button class="copy-btn" onclick="copyText('iban')">Kopyala</button>
+    </div>
+
+    <!-- EFT/HAVALE AÇIKLAMASI -->
+    <div class="box">
+        <div class="label">EFT/Havale Açıklaması</div>
+        <div class="value" id="desc">Altın ve Sarrafiye Bedeli</div>
+        <button class="copy-btn" onclick="copyText('desc')">Kopyala</button>
+    </div>
+    <div class="warning-text">⚠️ Lütfen banka uygulamasında açıklama kısmına bunu yapıştırınız.</div>
+</div>
+
+<div class="toast" id="toast">Kopyalandı! ✅</div>
+
+<script>
+function copyText(id) {
+    var text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(function() {
+        var toast = document.getElementById('toast');
+        toast.style.display = 'block';
+        setTimeout(function() { toast.style.display = 'none'; }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
